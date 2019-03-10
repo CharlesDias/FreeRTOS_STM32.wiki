@@ -16,4 +16,6 @@ How we can see in the figure below, Task 1 starts in 101,192 ms and send the nam
 
 ![Hands-On_Ex1_Task_1](https://github.com/CharlesDias/FreeRTOS_STM32/blob/master/Figures/Hands-On_Ex1/Hands-On_Ex1_Task_1.png)
 
+After Task 1 finished, Task 2 will be rescheduler and send the message.
+
 ![Hands-On_Ex1_Task_2](https://github.com/CharlesDias/FreeRTOS_STM32/blob/master/Figures/Hands-On_Ex1/Hands-On_Ex1_Task_2.png)
