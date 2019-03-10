@@ -3,10 +3,52 @@
 This example is based on the Hans **Mastering the FreeRTOS Real Time Kernel** Example 1, Chapter 3.
 
 ## Code
-[Hands-On_Ex_1](https://github.com/CharlesDias/FreeRTOS_STM32/tree/master/Hands-On_Ex1)
+Definition and creation of Task 1 and Task 2 
+````
+/* definition and creation of Task1 */
+osThreadDef(Task1, vTask1, osPriorityNormal, 0, 128);
+Task1Handle = osThreadCreate(osThread(Task1), NULL);
 
-## Note
-- The function vPrintString() was changed by HAL_UART_Transmit(); 
+/* definition and creation of Task2 */
+osThreadDef(Task2, vTask2, osPriorityNormal, 0, 128);
+Task2Handle = osThreadCreate(osThread(Task2), NULL);
+````
+Call function for Task 1
+````
+void vTask1(void const * argument)
+{
+	/* USER CODE BEGIN vTask1 */
+	const char *pcTaskName = "Task 1 is running\r\n";
+
+	/* Infinite loop */
+	for(;;)
+	{
+		HAL_UART_Transmit(&huart2, (uint8_t *)pcTaskName, (uint16_t)strlen(pcTaskName), HAL_MAX_DELAY);
+		osDelay(100);
+	}
+	osThreadTerminate(NULL);
+	/* USER CODE END vTask1 */
+} 
+````
+Call function for Task 2
+````
+void vTask2(void const * argument)
+{
+	/* USER CODE BEGIN vTask2 */
+	const char *pcTaskName = "Task 2 is running\r\n";
+
+	/* Infinite loop */
+	for(;;)
+	{
+		HAL_UART_Transmit(&huart2, (uint8_t *)pcTaskName, (uint16_t)strlen(pcTaskName), HAL_MAX_DELAY);
+		osDelay(100);
+	}
+	osThreadTerminate(NULL);
+	/* USER CODE END vTask2 */
+}
+````
+
+Whole code in [Hands-On_Ex_1](https://github.com/CharlesDias/FreeRTOS_STM32/tree/master/Hands-On_Ex1)
 
 # Explanation
 
