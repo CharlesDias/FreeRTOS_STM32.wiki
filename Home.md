@@ -15,4 +15,4 @@ Every things project was created by Charles Dias.
 - Atollic Studio 9.3
 
 ## List of Examples
-- [[Example 1. Creating tasks|Hands-On_Ex_1]]
+- [[Hands-On Example 1. Creating tasks|Hands-On Example 1]]
