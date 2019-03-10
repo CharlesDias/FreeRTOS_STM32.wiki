@@ -1,4 +1,4 @@
-# FreeRTOS_STM32
+# FreeRTOS with STM32CubeMx
 
 ## Overview
 
